@@ -14,16 +14,22 @@ def multiply(a, b):
 
 
 def divide(a, b):
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
     return a / b
 
 
-OPERATIONS = {"+": add, "-": subtract, "*": multiply, "/": divide}
+def power(a, b):
+    return a ** b
+
+
+OPERATIONS = {"+": add, "-": subtract, "*": multiply, "/": divide, "^": power}
 
 
 def main():
-    print("Simple Calculator")
+    print("Scientific Calculator")
     a = float(input("First number: "))
-    op = input("Operator (+ - * /): ").strip()
+    op = input("Operator (+ - * / ^): ").strip()
     b = float(input("Second number: "))
     print("Result:", OPERATIONS[op](a, b))
 
