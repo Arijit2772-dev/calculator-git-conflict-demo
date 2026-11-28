@@ -25,13 +25,18 @@ def power(a, b):
 
 OPERATIONS = {"+": add, "-": subtract, "*": multiply, "/": divide, "^": power}
 
+history = []
+
 
 def main():
-    print("Scientific Calculator")
+    print("Scientific Calculator with History")
     a = float(input("First number: "))
     op = input("Operator (+ - * / ^): ").strip()
     b = float(input("Second number: "))
-    print("Result:", OPERATIONS[op](a, b))
+    result = OPERATIONS[op](a, b)
+    history.append(f"{a} {op} {b} = {result}")
+    print("Result:", result)
+    print("History:", history)
 
 
 if __name__ == "__main__":
