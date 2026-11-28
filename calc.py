@@ -14,18 +14,25 @@ def multiply(a, b):
 
 
 def divide(a, b):
+    if b == 0:
+        return float("nan")
     return a / b
 
 
 OPERATIONS = {"+": add, "-": subtract, "*": multiply, "/": divide}
 
+history = []
+
 
 def main():
-    print("Simple Calculator")
+    print("Calculator with History")
     a = float(input("First number: "))
     op = input("Operator (+ - * /): ").strip()
     b = float(input("Second number: "))
-    print("Result:", OPERATIONS[op](a, b))
+    result = OPERATIONS[op](a, b)
+    history.append(f"{a} {op} {b} = {result}")
+    print("Result:", result)
+    print("History:", history)
 
 
 if __name__ == "__main__":
